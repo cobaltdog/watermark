@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watermark</title>
+<meta name="description" content="Put your watermark on photos and videos, in the browser.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<header class="top">
+  <span class="label">watermark</span>
+  <button id="menu" class="word" aria-expanded="false" aria-controls="settings">Settings</button>
+</header>
+
+<main id="page" class="col">
+  <h1 class="rise">Put your mark on photos and videos.</h1>
+  <p class="sub rise" style="--d:1">Drop files anywhere on this page, or <button id="add" class="link">add files</button>.</p>
+  <input id="pick" type="file" accept="image/*,video/*" multiple hidden>
+
+  <section id="queue" hidden>
+    <h2 class="head">Files</h2>
+    <ol id="list" class="list"></ol>
+    <p class="go"><button id="go" class="act"></button></p>
+    <p><button id="clear" class="dim">clear the list</button></p>
+  </section>
+
+  <details class="rise" style="--d:2">
+    <summary>How it works</summary>
+    <ul>
+      <li>Everything happens in this browser. Your files never leave your computer.</li>
+      <li>Photos come out as JPEG. Videos come out as MP4, with their sound (WebM in browsers that can't write MP4).</li>
+      <li>Videos convert in real time: a 2-minute clip takes about 2 minutes. Keep this tab open and in front until it's done.</li>
+      <li>For a black or white mark, a PNG with a transparent background works best.</li>
+      <li>Your settings and watermark image are kept in this browser only.</li>
+    </ul>
+  </details>
+</main>
+
+<section id="settings" class="col" hidden aria-label="Watermark settings">
+  <h2 class="head">Watermark</h2>
+  <canvas id="preview" aria-label="Preview"></canvas>
+  <p class="markrow"><span id="flag" class="flag" hidden></span><button id="markbtn" class="link">Add a watermark image</button> <span id="markname" class="meta"></span></p>
+  <input id="markpick" type="file" accept="image/*" hidden>
+
+  <div class="field">
+    <span class="label">position</span>
+    <span class="posrow">
+      <span id="pos" class="pos" role="radiogroup" aria-label="Position">
+        <button data-p="tl" aria-label="top left"></button><button data-p="tc" aria-label="top centre"></button><button data-p="tr" aria-label="top right"></button>
+        <button data-p="ml" aria-label="middle left"></button><button data-p="mc" aria-label="centre"></button><button data-p="mr" aria-label="middle right"></button>
+        <button data-p="bl" aria-label="bottom left"></button><button data-p="bc" aria-label="bottom centre"></button><button data-p="br" aria-label="bottom right"></button>
+      </span>
+      <span id="posname" class="val"></span>
+    </span>
+  </div>
+  <label class="field"><span class="label">size</span><input id="size" type="range" min="2" max="80"><span class="val"></span></label>
+  <label class="field"><span class="label">opacity</span><input id="opacity" type="range" min="5" max="100"><span class="val"></span></label>
+  <div class="field">
+    <span class="label">colour</span>
+    <span id="tint" class="opts" role="radiogroup" aria-label="Colour">
+      <button data-t="original">as is</button><button data-t="white">white</button><button data-t="black">black</button>
+    </span>
+  </div>
+  <details>
+    <summary>More</summary>
+    <label class="field"><span class="label">edge gap</span><input id="gap" type="range" min="0" max="15"><span class="val"></span></label>
+    <label class="field"><span class="label">photo quality</span><input id="quality" type="range" min="60" max="100"><span class="val"></span></label>
+  </details>
+  <p class="meta dim-text">Saved in this browser.</p>
+</section>
+
+<div id="drop" hidden></div>
+<script src="app.js?v=2" defer></script>
+</body>
+</html>
